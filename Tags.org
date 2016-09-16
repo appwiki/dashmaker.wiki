@@ -4,3 +4,249 @@ Tags are placeholders that can be used in expressions to make your dashboard dyn
 
 All properties that accept tags will open a tag picker dialog when clicking the little triangle next to the property value. The selected tag will be inserted at the cursor position.
 
+** Current Tag (Gauge Only)
+
+| Tag      | Description                       | Example    |
+| {tag_value}    | Value                       | 1000       |
+| {tag_full}     | Value incl units            | 1000 rpm   |
+| {tag_units}    | Sensor units                | rpm        |
+| {tag_scl}      | Scale Factor                | 1000       |
+| {tag_sclt}     | Scale Factor Text           | x1000      |
+| {tag_short}    | Short name                  | Revs       |
+| {tag_long}     | Long name                   | Engine RPM |
+| {tag_min}      | Minimum value               | 0          |
+| {tag_max}      | Maximum value               | 8000       |
+| {tag_pct}      | Percentage of max           | 0.125      |
+| {tag_warn_min} | Warn if below               | 0          |
+| {tag_warn_max} | Warn if above               | 4000       |
+
+** Pid Tags (Car)
+
+| Tag      | Description                                    | Example   |
+| {pid_rpm}      | Engine RPM`Revs                          | 1000      |
+| {pid_speed}    | Speed (OBD)                              | 30        |
+| {pid_loadabd}  | Engine Load (Absolute)                   | 10000     |
+| {pid_atempin}  | Intake Air Temperature                   | 20        |
+| {pid_atempam}  | Ambient air temp                         | 20        |
+| {pid_barprs}   | Barometric pressure (from vehicle)       | 50        |
+| {pid_distmil}  | Distance travelled with MIL/CEL lit      | 30        |
+| {pid_distclr}  | Distance travelled since codes cleared   | 1000      |
+| {pid_coolant}  | Engine Coolant Temperature               | 20        |
+| {pid_cmdequiv} | Commanded Equivalence Ratio(lambda)      | 1         |
+| {pid_fuellvl}  | Fuel Level (From Engine ECU)             | 20        |
+| {pid_fuelprs}  | Fuel pressure                            | 200       |
+| {pid_fuelrprs} | Fuel Rail Pressure                       | 20        |
+| {pid_inmanprs} | Intake Manifold Pressure                 | 50        |
+| {pid_load}     | Engine Load                              | 20        |
+| {pid_airflow}  | Mass Air Flow Rate                       | 30        |
+| {pid_voltage}  | Voltage (Control Module)                 | 4         |
+| {pid_oiltemp}  | Engine Oil Temperature                   | 20        |
+| {pid_runtime}  | Run time since engine start              | 25        |
+| {pid_throtman} | Throttle Position(Manifold)              | 10        |
+| {pid_timeadv}  | Timing Advance                           | 15        |
+| {pid_o2equiv1} | O2 Sensor1 Equivalence Ratio(alternate)  | 1         |
+
+** Date Tags
+
+| Tag      | Description                       | Example   |
+| {dd}     | Day in month                      | 9         |
+| {ddz}    | Day in month (with leading zero)  | 09        |
+| {ddy}    | Day in year                       | 282       |
+| {ddw2}   | Day of week                       | Th        |
+| {ddw}    | Day of week                       | Thu       |
+| {ddww}   | Day of week                       | Thursday  |
+| {ddw0}   | Day of week (Sun = 0, Sat = 6)    | 5         |
+| {ddim}   | Days in current month             | 31        |
+| {dn}     | Month in year                     | 1         |
+| {dnn}    | Month in year                     | 01        |
+| {dnnn}   | Month in year                     | Jan       |
+| {dnnnn}  | Month in year                     | January   |
+| {dy}     | Year (2 digits)                   | 14        |
+| {dyy}    | Year (4 digits)                   | 2014      |
+| {dwm}    | Week in month                     | 4         |
+| {dw}     | Week in year                      | 40        |
+
+** Time Tags
+
+| Tag      | Description                                  | Example     |
+| {dh}     | Hour in day (1-12)                           | 9           |
+| {dh11}   | Hour in day (0-11)                           | 21          |
+| {dh24}   | Hour in day (1-24)                           | 9           |
+| {dh23}   | Hour in day (0-23)                           | 21          |
+| {dht}    | Hour in day text (1-12)                      | nine        |
+| {dh24t}  | Hour in day text (1-24)                      | twenty-one  |
+| {dhz}    | Hour in day (1-12) (with leading zero)       | 09          |
+| {dh11z}  | Hour in day (0-11) (with leading zero)       | 21          |
+| {dh24z}  | Hour in day (1-24) (with leading zero)       | 09          |
+| {dh23z}  | Hour in day (0-23) (with leading zero)       | 21          |
+| {dm}     | Minute in hour                               | 7           |
+| {dmz}    | Minute in hour (with leading zero)           | 07          |
+| {dhtt}   | Hour in day (1-12 tens)                      | 0           |
+| {dhto}   | Hour in day (1-12 ones)                      | 9           |
+| {dh11tt} | Hour in day (0-11 tens)                      | 0           |
+| {dh11to} | Hour in day (0-11 ones)                      | 9           |
+| {dh24tt} | Hour in day (1-24 tens)                      | 0           |
+| {dh24to} | Hour in day (1-24 ones)                      | 9           |
+| {dh23tt} | Hour in day (0-23 tens)                      | 0           |
+| {dh23to} | Hour in day (0-23 ones)                      | 9           |
+| {dmz}    | Minute in hour (with leading zero)           | 07          |
+| {dmt}    | Minute in hour (tens)                        | 3           |
+| {dmo}    | Minute in hour (ones)                        | 1           |
+| {dmat}   | Minute in hour text (all)                    | thirty one  |
+| {dmtt}   | Minute in hour text (tens)                   | thirty      |
+| {dmot}   | Minute in hour text (ones)                   | one         |
+| {ds}     | Second in minute                             | 2           |
+| {dsz}    | Second in minute (with leading zero)         | 02          |
+| {da}     | AM/PM                                        | AM          |
+| {dss}    | Milliseconds                                 | 32          |
+| {dssz}   | Milliseconds (with leading zeros)            | 032         |
+| {dsps}   | Seconds * 1000 + milliseconds                | 1207        |
+| {dz}     | Timezone                                     | BST         |
+| {dtp}    | Time (% 24 hours)                            | 0.74        |
+| {drh}    | Rotation value for hour (12h, adj for mins)  | 290         |
+| {drh24}  | Rotation value for hour hand (24h, adj for mins)           | 145         |
+| {drh0}   | Rotation value for hour hand (12h)           | 270         |
+| {drm}    | Rotation value for min hand (adj for secs)   | 242         |
+| {drs}    | Rotation value for second hand               | 156         |
+| {drss}   | Rotation smooth value for second hand        | 156.2       |
+| {drms}   | Rotation value for milliseconds              | 193.4       |
+
+** Counter Tags
+
+| Tag      | Description                       | Example   |
+| {c_elapsed}        | Seconds elapsed since loaded   | 50  |
+| {c_0_100_2_st}     | 0 to 100 in 2s, then stop   | 50  |
+| {c_0_100_2_rp}     | 0 to 100 in 2s, then repeat   | 50  |
+| {c_0_100_2_rv}     | 0 to 100 in 2s, then reverse   | 50  |
+| {c_0_100_2_rv_2}   | As above with 2s start delay   | 50  |
+
+** Time Zone Tags
+
+| Tag      | Description                       | Example   |
+| {tz1l}   | Extra Time Zone 1 Location              | Los Angeles  |
+| {tz1o}   | Extra Time Zone 1 Offset                | - 8:00       |
+| {tz1t}   | Extra Time Zone 1 Time                  | 01:26        |
+| {tz1rh}  | Extra Time Zone 1 Rotation hour hand    | 42           |
+| {tz1rh24} | Extra Time Zone 1 Rotation hour hand (24h) | 24           |
+| {tz1rm}  | Extra Time Zone 1 Rotation minute hand  | 160          |
+| {tz2l}   | Extra Time Zone 2 Location              | London       |
+| {tz2o}   | Extra Time Zone 2 Offset                | + 0:00       |
+| {tz2t}   | Extra Time Zone 2 Time                  | 09:26        |
+| {tz2rh}  | Extra Time Zone 2 Rotation hour hand    | 283          |
+| {tz2rh24} | Extra Time Zone 2 Rotation hour hand (24h) | 141           |
+| {tz2rm}  | Extra Time Zone 2 Rotation minute hand  | 160          |
+| {tz3l}   | Extra Time Zone 3 Location              | Tokyo        |
+| {tz3o}   | Extra Time Zone 3 Offset                | + 9:00       |
+| {tz3t}   | Extra Time Zone 3 Time                  | 18:26        |
+| {tz3rh}  | Extra Time Zone 3 Rotation hour hand    | 190          |
+| {tz3rh24} | Extra Time Zone 3 Rotation hour hand (24h) | 95           |
+| {tz3rm}  | Extra Time Zone 3 Rotation minute hand  | 160          |
+
+...up to 3 time zone locations can be specified in settings
+
+** Device Tags
+
+| Tag      | Description                       | Example   |
+| {aname}  | Device name                              | GT1505   |
+| {aman}   | Device manufacturer                      | samsung |
+| {abl}    | Battery level                      | 71        |
+| {abt}   | Battery temperature            | 27        |
+| {abc}    | Battery charging status            | Charging  |
+| {aws}    | Phone Wifi Strength %                    | 0.7       |
+| {awc}    | Phone Wifi Connected Y/N                 | Y         |
+| {alat}   | Current latitude                         | 40.7127   |
+| {alon}   | Current longitude                        | 74.0059   |
+| {altd}   | Current latitude (degrees + direction)   | 40.7127°N |
+| {alnd}   | Current longitude (degrees + direction)  | 74.0059°E |
+| {asc}     | Step Count                                 | 1046      |
+| {ahr}     | Heart Rate                                 | 72        |
+| {aax}     | Accelerometer X                            | 0.5       |
+| {aay}     | Accelerometer Y                            | 0.5       |
+| {aaz}     | Accelerometer Z                            | 0.5       |
+| {agx}     | Gyroscope X                                | 0.5       |
+| {agy}     | Gyroscope Y                                | 0.5       |
+| {agz}     | Gyroscope Z                                | 0.5       |
+| {acr}     | Compass for Rotation (needs negative)      | -210      |
+| {acb}     | Compass Bearing (NE)                       | SW        |
+| {acbb}    | Compass Bearing (NNE)                      | SSW       |
+| {actdb}   | Compass Display (degrees + NE bearing)     | 210° SW   |
+| {actdbb}  | Compass Display (degrees + NNE bearing)    | 210° SSW  |
+
+** Weather Tags
+
+| Tag      | Description                       | Example   |
+| {wl}      | Weather Location                     | London   |
+| {wt}      | Current Temperature                  | 13       |
+| {wth}     | Today's High                         | 14       |
+| {wtl}     | Today's Low                          | 12       |
+| {wm}      | Weather Units                        | c        |
+| {wct}     | Current Condition Text               | Rain     |
+| {wci}     | Current Condition Icon               | 10d      |
+| {wh}      | Current Humidity Number              | 87       |
+| {whp}     | Current Humidity Percentage          | 87%      |
+| {wp}      | Atmospheric Pressure                 | 1003     |
+| {wws}     | Wind Speed (mph)                     | 6.2      |
+| {wwd}     | Wind Direction (degrees)             | 140      |
+| {wwdb}    | Wind Direction (NE)                  | NE       |
+| {wwdbb}   | Wind Direction (NNE)                 | NNE      |
+| {wcl}     | Cloudiness (%)                       | 0.4      |
+| {wr}      | Rain volume for last 3 hrs (mm)      | 30       |
+| {wsr}     | Sunrise time                         | 08:14    |
+| {wss}     | Sunset time                          | 17:15    |
+| {wsrp}    | Sunrise time (% 24 hours)            | 0.3      |
+| {wssp}    | Sunset time (% 24 hours)             | 0.7      |
+| {wmp}     | Moon Phase (1=young, 5=full, 9=old)  | 3        |
+| {wml}     | Weather manual location              | New York  |
+| {wlu}     | Weather last update                  | 12:08:27  |
+| {wf0dt}   | Forecast Day 0 Temp                  | 11       |
+| {wf0dth}  | Forecast Day 0 High                  | 12       |
+| {wf0dtl}  | Forecast Day 0 Low                   | 5        |
+| {wf0dct}  | Forecast Day 0 Condition Text        | Rain     |
+| {wf0dci}  | Forecast Day 0 Condition Icon        | 10d      |
+| {wf1dt}   | Forecast Day 1 Temp                  | 11       |
+| {wf1dth}  | Forecast Day 1 High                  | 12       |
+| {wf1dtl}  | Forecast Day 1 Low                   | 5        |
+| {wf1dct}  | Forecast Day 1 Condition Text        | Rain     |
+| {wf1dci}  | Forecast Day 1 Condition Icon        | 10d      |
+
+Weather forecasts are available up to day 5. Fahrenheit units can be set in Settings>Units.
+
+** Calendar Tags
+
+| Tag      | Description                       | Example   |
+| {cex}   | Events Exist?                      | true               |
+| {c1t}   | Event 1 Text                       | Gym                |
+| {c1ex}  | Event 1 Exists?                    | true               |
+| {c1b}   | Event 1 Begin                      | 19:00              |
+| {c1br}  | Event 1 Begin Rotation (12 hours)  | 210                |
+| {c1bp}  | Event 1 Begin % 24 Hours           | 0.79               |
+| {c1e}   | Event 1 End                        | 20:00              |
+| {c1er}  | Event 1 End Rotation (12 hours)    | 240                |
+| {c1ep}  | Event 1 End % 24 Hours             | 0.83               |
+| {c1l}   | Event 1 Location                   | Statue of Liberty  |
+| {c1c}   | Event 1 Color                      | ff0000             |
+| {c1i}   | Event 1 ID                         | 520                |
+
+...calendars available for up to 10 unfinished events up to a week ahead (configurable in settings)
+
+** Stopwatch Tags
+
+| Tag      | Description                       | Example   |
+| {swh}    | Stopwatch hours                          | 0         |
+| {swm}    | Stopwatch minutes                        | 1         |
+| {sws}    | Stopwatch seconds                        | 25        |
+| {swss}   | Stopwatch milliseconds (2 digits)        | 274       |
+| {swsss}  | Stopwatch milliseconds (3 digits)        | 27        |
+| {swsst}  | Stopwatch milliseconds total             | 1274      |
+| {swr}    | Stopwatch is running?                    | true      |
+| {swrm}   | Stopwatch minute rotation                | 30        |
+| {swrs}   | Stopwatch second rotation                | 45        |
+| {swrss}  | Stopwatch millisecond rotation           | 47.2      |
+
+** Tasker Tags
+
+| Tag      | Description                       | Example   |
+| {t...}  | Tasker Plugin Variable  | Example Value  |
+
+Tasker variables must be set up from Tasker "DM Send Variables" Plugin. Specify the Tasker variable name, e.g. %BATT. This will convert to a DashMaker variable of {tbatt}
+
