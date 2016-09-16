@@ -1,8 +1,8 @@
 ====== Lua Scripting Introduction ======
 
-Photo effects can be very complex, with intricate parts all with their own simple functions, and they need to interact with other parts to fulfill more complex functions.  They're not all just pretty pictures with hands.  
+Dashboards can be very complex, with intricate parts all with their own simple functions, and they need to interact with other parts to fulfill more complex functions.  They're not all just pretty pictures with gauges.  
 
-Luckily, PhotoMaker allows us to customize not only the visual aspects of these parts, but also what they'll do, and when, and for how long, etc.  It does this by the inclusion of http://www.lua.org[Lua], a full programming language for embedded systems.  The full documentation for Lua is available at http://www.lua.org/docs.html.  It may seem daunting, but don't worry, most of that stuff is irrelevant to PhotoMaker, and so, isn't included.
+Luckily, Dashboards allows us to customize not only the visual aspects of these parts, but also what they'll do, and when, and for how long, etc.  It does this by the inclusion of http://www.lua.org[Lua], a full programming language for embedded systems.  The full documentation for Lua is available at http://www.lua.org/docs.html.  It may seem daunting, but don't worry, most of that stuff is irrelevant to Dashboards, and so, isn't included.
 
 What is included, are the following three aspects:  Conditionals, Math Functions, and String Functions.
 
@@ -10,9 +10,9 @@ What is included, are the following three aspects:  Conditionals, Math Functions
   - **Math Functions** -- This can be as basic as 1+1, or as complex as SIN/COS, and can be used for anything from adding/subtracting/multiplying/Dividing numbers to advanced object placement or rotation.
   - **String Functions** -- Sometimes you're not dealing with numbers, but with words or other characters.  This aspect lets you manipulate such items.  For instance, replace AM/PM with Morning, Afternoon, Evening, and Night.
 
-In addition, PhotoMaker does a lot of the tedious work for you of gathering information, and makes this information available to you as variables.  Want to know what the current Hour, Minute, or Second is?
+In addition, DashMaker does a lot of the tedious work for you of gathering information, and makes this information available to you as variables.  Want to know what the current Hour, Minute, or Second is?
 
-Lua makes all of this possible, and this section's goal is to answer questions you may have about how something is done in PhotoMaker.  It will show you the code required to perform a function, and explain that code in detail, so that you will know how to custimize it to your needs.  All of this to allow you to create (or modify) your perfect photo effect (or, at least, today's perfect photo effect) -- and who knows, maybe we'll have a little fun along the way.
+Lua makes all of this possible, and this section's goal is to answer questions you may have about how something is done in DashMaker.  It will show you the code required to perform a function, and explain that code in detail, so that you will know how to customize it to your needs.  All of this to allow you to create (or modify) your perfect dashboard (or, at least, today's perfect dashboard) -- and who knows, maybe we'll have a little fun along the way.
 
 (Note:  We're just starting to add Lua code examples and explanations, so it may look sparse now, but keep checking back!  Some exciting stuff is on its way!)
 
@@ -88,13 +88,15 @@ In that example, the concatenation will occur regardless of the conditional outc
    
    
 ===== Lua Script Files =====
-The script file is saved in your PhotoMaker/effects/xxx folder where xxx would relate to your effect: u1, u2, u3, etc
+The script file is saved in your /DashMaker/dashboards/xxx folder where xxx would relate to your dashboard: myD1, myD2, myD3, etc
+
+Or for a gauge, look in /DashMaker/gauges/xxx folder
 
 You can edit the script file with any code editor on your phone, PC or Mac. You can see Lua errors and use print() statements for debugging using a Lua text editor like http://www.lua.org/demo.html[this].
 
-Or edit direct in PhotoMaker: click on photo properties (icon opposite Undo), then click Script. This will also show Lua errors.
+Or edit direct in DashMaker: click on dashboard properties (icon opposite Undo), then click Script. This will also show Lua errors.
 
-Your script file is executed each time your photo effect is initialized. You can also restart your script by hitting the back button when you are in edit mode.
+Your script file is executed each time your dashboard is initialized. You can also restart your script by hitting the back button when you are in edit mode.
 
 The script files can include any of the following :
   * **Custom variables** - e.g. below for number, string or color examples :
@@ -103,9 +105,9 @@ The script files can include any of the following :
   var_mystring = 'hello world'
   var_mycolor = 'ff00ff'
   
-Whilst there is no strict naming convention for variables, please **prefix all variables that you wish to expose to PhotoMaker layers with var_** so that PhotoMaker knows to interpret these using Lua, e.g. var_mynumber
+Whilst there is no strict naming convention for variables, please **prefix all variables that you wish to expose to DashMaker layers with var_** so that DashMaker knows to interpret these using Lua, e.g. var_mynumber
 
-  * **Custom Functions** - e.g. below for a calculator photo :
+  * **Custom Functions** - e.g. below for a calculator dashboard :
 
     function click_button (digit)
         if digit == '=' then
@@ -121,7 +123,7 @@ Whilst there is no strict naming convention for variables, please **prefix all v
         var_calc_display = string.len(calc_formula) >= 1 and calc_formula or '0'
     end
 
-  * **Code to run at startup** - e.g. below for a calculator photo :
+  * **Code to run at startup** - e.g. below for a calculator dashboard :
 
     click_button (0)
     
