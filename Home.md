@@ -1,1 +1,3 @@
-Welcome to the dashmaker wiki!
+Welcome to the DashMaker wiki!
+
+Click on the links on the right to continue.
