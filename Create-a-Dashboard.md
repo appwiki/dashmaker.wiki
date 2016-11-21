@@ -2,7 +2,7 @@ After you have played around with lots of other dashboards and gauges in DashMak
 
 Well making a dashboard is super easy, just follow along with these steps and you should have it done in no time.
 
-Gauges are the building blocks for dashboards and can be used to display any metric, e.g. speed, revs, fuel, etc.. The finished gauge we are designing should look like [this](https://s3.amazonaws.com/carfrenzy/gauges/Hk6183Ege_large.jpg).
+Gauges are the building blocks for dashboards and can be used to display any metric, e.g. speed, revs, fuel, etc. The finished gauge we are designing should look like [this](https://s3.amazonaws.com/carfrenzy/gauges/Hk6183Ege_large.jpg).
 
 1) Download the following file to your phone.
 
@@ -28,7 +28,8 @@ Gauges are the building blocks for dashboards and can be used to display any met
 
 <img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_needle.png' width='200'>
 
-10) In order to get the correct rotation for the needle, we use the rotation property and the tag {tag_pct} which varies from 0.0 (min) to 1.0 (max) - enter this as your rotation formula: -140 + {tag_pct} * 280
+10) In order to get the correct rotation for the needle, enter the following as your rotation formula: -140 + {tag_pct} * 280
+`{tag_pct} varies from 0 (min) to 1 (max)`
 
 11) To add a digital value, click + then Add Text (Expression) -> set the text to {tag_value}
 
