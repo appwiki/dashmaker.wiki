@@ -29,7 +29,9 @@ Gauges are the building blocks for dashboards and can be used to display any met
 <img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_needle.png' width='200'>
 
 10) In order to get the correct rotation for the needle, enter the following as your rotation formula: -140 + {tag_pct} * 280
+
 `{tag_pct} varies from 0 (min) to 1 (max)`
+`We want to rotate from -140 to +140 so the formula above will rotate accordingly`
 
 11) To add a digital value, click + then Add Text (Expression) -> set the text to {tag_value}
 
