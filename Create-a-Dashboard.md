@@ -18,15 +18,16 @@ Gauges are the building blocks for dashboards and can be used to display any met
 
 5) Click on the blue plus icon to add your first layer -> select Add Image -> navigate to the round background you have just downloaded in step 1
 
-6) Click the Change Image button, select From Gallery and then select the photo of the lady you just downloaded. Hit the tick button and your first layer is finished.
+6) You should now have a background for your gauge!
 
-7) Now time to add some text. Click the + icon next to your first layer thumbnail -> Add Text.
+7) Now time to add some numbers round the side. Click the + icon again -> this time select Add Dial
 
-8) Type in the top half of your meme - 'I DON'T ALWAYS MAKE SESNE'
+8) You now have a number ring which automatically scales to the metric you are using, e.g. 0-8 represents 0-8000 rpm for RPM {pid_revs}, but if you changed the metric to speed {pid_speed}, it would rescale to 0-140 automatically!
 
-9) Drag the layer to the top of the screen to make the top half of your meme.
+9) Now we need a needle to point to the correct number - download the following file and add this as a new image layer as you did in step 5.
+<img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_needle.png' width='200'>
 
-10) Scroll down through the properties until you find font -> select Bebas.
+10) In order to get the correct rotation for the needle, we use the rotation property and the tag {tag_pct} which varies from 0.0 (min) to 1.0 (max) - enter this as your rotation formula
 
 11) Scroll down again to Text Effects -> Outline -> select color to Black. Hit the tick both times.
 
