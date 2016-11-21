@@ -8,16 +8,15 @@ Gauges are the building blocks for dashboards and can be used to display any met
 
 <img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_background.png' width='200'>
 
-2) Launch PhotoMaker and hit the hamburger icon in the top left corner -> select Create an Effect. In the next screen choose Create a New Effect.
+2) Launch DashMaker and hit the Gauges tab, then the + button at the bottom to Create New Gauge.
 
-3) Click the Edit icon to start editing the effect
+3) Click the Edit icon to start editing the gauge
 
 4) First of all, enter the basic info for your effect as follows : 
-- **Effect Name**: Confused Woman
-- **Tags**: woman,confused,meme,funny (anything you like here)
-- **Description**:  Here is a confused looking woman. You can replace with your own face if you are confused!
+- **Gauge Name**: Silver Gauge
+- **Tags**: silver,gauge (anything you like here)
 
-5) Click on the mini thumbnail on the left just above the word Effect Name - this will select the user photo layer which was added for you by default. This is the layer that we can place our own example photo but the user can change it later!
+5) Click on the blue plus icon to add your first layer -> select Add Image -> navigate to the round background you have just downloaded in step 1
 
 6) Click the Change Image button, select From Gallery and then select the photo of the lady you just downloaded. Hit the tick button and your first layer is finished.
 
