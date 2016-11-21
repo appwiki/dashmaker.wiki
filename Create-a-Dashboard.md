@@ -1,12 +1,12 @@
-After you have played around with lots of other photo effect designs in PhotoMaker, you probably want to get started and make your own, right?!
+After you have played around with lots of other dashboards and gauges in DashMaker, you probably want to get started and make your own, right?!
 
-Well making a photo effect is super easy, just follow along with these steps and you should have it done in no time.
+Well making a dashboard is super easy, just follow along with these steps and you should have it done in no time.
 
-Here we are going to make a meme with a confused person who doesn't make a lot of sense! After you share this effect, users who try out your effect will be able to use their own photo. The finished effect should look like [this](http://www.photomaker.me/effect/4kc6yTWfe).
+Gauges are the building blocks for dashboards and can be used to display any metric, e.g. speed, revs, fuel, etc.. The finished gauge we are designing should look like [this](https://s3.amazonaws.com/carfrenzy/gauges/Hk6183Ege_large.jpg).
 
 1) Download the following file to your phone.
 
-<img src='https://s3.amazonaws.com/photomaker/wiki/confused_woman.jpg' width='200'>
+<img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_background.png' width='200'>
 
 2) Launch PhotoMaker and hit the hamburger icon in the top left corner -> select Create an Effect. In the next screen choose Create a New Effect.
 
