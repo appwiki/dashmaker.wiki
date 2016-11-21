@@ -25,14 +25,15 @@ Gauges are the building blocks for dashboards and can be used to display any met
 8) You now have a number ring which automatically scales to the metric you are using, e.g. 0-8 represents 0-8000 rpm for RPM {pid_revs}, but if you changed the metric to speed {pid_speed}, it would rescale to 0-140 automatically!
 
 9) Now we need a needle to point to the correct number - download the following file and add this as a new image layer as you did in step 5.
+
 <img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_needle.png' width='200'>
 
-10) In order to get the correct rotation for the needle, we use the rotation property and the tag {tag_pct} which varies from 0.0 (min) to 1.0 (max) - enter this as your rotation formula
+10) In order to get the correct rotation for the needle, we use the rotation property and the tag {tag_pct} which varies from 0.0 (min) to 1.0 (max) - enter this as your rotation formula: -140 + {tag_pct} * 280
 
-11) Scroll down again to Text Effects -> Outline -> select color to Black. Hit the tick both times.
+11) To add a digital value, click + then Add Text (Expression) -> set the text to {tag_value}
 
-12) Repeat steps 7 - 11 to add the Meme text at the bottom 'BUT WHEN I DO, I DON'T'
+12) You can move the text to a suitable location, change the text size and color as needed
 
-13) Your effect is finished! Hit the back button at the top left of the screen and then you can share with the world when you are ready by using the 'Upload Effect' action!
+13) Your gauge is finished! Hit the back button at the top left of the screen and then you can share with the world when you are ready by using the 'Upload Gauge' action!
 
 14) That's it! Have fun! And lets see what you come up with!
