@@ -48,3 +48,5 @@ The height of the scrolling region is stored in var_scrollheight - note this var
 The on_obd_response code finds the relevant pids in the list by matching the cmd to the pid.pid - note that more than one pid could use the same command, e.g. cmd: '0124' relates to 2 sensors: 'O2 Sensor1 Equivalence Ratio' and 'O2 Sensor1 Voltage'
 
 If the PID is matched, the background color is changed to green and the pids value is shown (by changing the opacity on the pid.layer_data layer).
+
+<img src='https://s3.amazonaws.com/carfrenzy/wiki/obd-scanner.png' width='200'>
