@@ -228,4 +228,4 @@ You can write your own tweening function like this :
     -- c = change == ending - beginning
     -- d = duration == how much time has to pass for the tweening to complete
 
-<img src='https://s3.amazonaws.com/carfrenzy/wiki/tween.png' width='400'>
+image::https://s3.amazonaws.com/carfrenzy/wiki/tween.png[tweening]
