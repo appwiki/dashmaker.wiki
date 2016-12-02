@@ -52,8 +52,9 @@ Run a DashMaker action
 Add a runtime layer
     
     e.g.  dm_add_layer{type='text', x=40, y=40, text='hello world!',
-    text_size=40, color='ffffff'}    
-    -- add some white text, you can set as many properties as you like above (returns layer name, e.g. 'Layer2' for examples below)
+        text_size=40, color='ffffff'}    
+    -- add some white text, you can set as many properties as you like above
+    -- returns layer name, e.g. 'Layer2' for examples below
 
 [[dm_update_layer]]
 ==== dm_update_layer ====
