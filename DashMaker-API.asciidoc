@@ -6,7 +6,7 @@ DashMaker extends the LUA language to give you even more power to create dashboa
 
 You can call any of these methods from your Lua script :
 
-    dm_tag             -- evaluate a tag at runtime
+    <<dm_tag>>[dm_tag]             -- evaluate a tag at runtime
     dm_action          -- run a DashMaker tap action
     dm_add_layer       -- add a runtime layer
     dm_update_layer    -- update a runtime layer
@@ -22,6 +22,10 @@ You can respond to any of these events in your Lua script :
     on_second          -- perform an action every second
     on_millisecond     -- perform an action every millisecond
     on_obd_response    -- receive OBD car data
+
+[[dm_tag]]==== dm_tag ====
+
+Get the value for a tag at runtime, e.g. dm_tag('{pid_revs'} would get the revs
 
 ==== Custom Variables ====
 
