@@ -28,14 +28,14 @@ Whilst there is no strict naming convention for variables, please **prefix all v
 
     click_button (0)
     
-===== Run Lua from Tap Actions =====
+==== Run Lua from Tap Actions ====
 
 You can even execute Lua scripts by tapping any photo layer! Just click a layer, hit Tap Action -> Run Script and enter the script required.
 
 You are recommended to keep Tap Action scripts shorter e.g. by running functions in the main script file, as Tap Action scripts are stored in the XML file and not the separate script file.
 
 
-===== Run Lua Function Every Second or Millisecond =====
+==== Run Lua Function Every Second or Millisecond ====
 
 If you have some custom variables that update every millisecond, you can create an on_millisecond(..) function in your script file. This function will be called every millisecond. In the example below this will move points around a circle (co-ordinates stored in var_ms_posx and var_ms_posy) :
 
@@ -53,7 +53,7 @@ So that DashMaker updates the layers that use these custom variables each millis
 
 If you only need second updates instead of millisecond updates, please use on_second(..) and prefix variables with **var_s_**
 
-===== Scheduling Animations / Functions =====
+==== Scheduling Animations / Functions ====
 
 You can schedule animations or functions from DashMaker events, e.g. photo loaded. An example animation is below :
     dm_schedule { action='tween', tween='rotate_sec', from=0, to=90, duration=1, easing=outQuad }
@@ -83,7 +83,7 @@ Chain animations together like this :
         { action='run_function', run_function=myfunc },
         { action='tween', tween='rotate_sec', from=90, to=0, duration=1, easing=outQuad },
     }
-===== DashMaker Lua API =====
+==== DashMaker Lua API ====
 
 DashMaker extends the Lua commandset. Just use the dm_action() or other functions anywhere in your script or tap actions :
 
@@ -92,7 +92,7 @@ DashMaker extends the Lua commandset. Just use the dm_action() or other function
     dm_vibrate(d, r)       -- vibrate for duration d (milliseconds) and repeat r times 
 
 
-===== Tweening Functions =====
+==== Tweening Functions ====
 
 Bring your animations to life using one of 45 tweening functions or even write your own function if needed. Remember not to use quotes in the {... easing=outQuad }
 {{:tween.png|}}
