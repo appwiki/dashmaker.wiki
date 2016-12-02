@@ -1,3 +1,12 @@
+==== DashMaker API ====
+
+    dm_schedule('...')     -- schedule an animation or event (see Scheduling Animations / Functions)
+    dm_unschedule_all()    -- unschedule all animations or events
+    dm_vibrate(d, r)       -- vibrate for duration d (milliseconds) and repeat r times 
+
+
+
+
 The script files can include any of the following :
 
   * **Custom Variables** - e.g. below for number, string or color examples :
@@ -73,8 +82,10 @@ The full options for DashMaker scheduling is shown below :
     start_offset  -- start offset time (s)
 Schedule a sleep delay of e.g. 1s, which is useful for chaining animations :
     dm_schedule  { action='sleep', sleep=1 }
+
 Schedule a Lua function to run (don't use quotes on your function name) :
     dm_schedule   { action='run_function', run_function=myfunc }
+
 Chain animations together like this :
     dm_schedule
     {
@@ -83,14 +94,6 @@ Chain animations together like this :
         { action='run_function', run_function=myfunc },
         { action='tween', tween='rotate_sec', from=90, to=0, duration=1, easing=outQuad },
     }
-==== DashMaker Lua API ====
-
-DashMaker extends the Lua commandset. Just use the dm_action() or other functions anywhere in your script or tap actions :
-
-    dm_schedule('...')     -- schedule an animation or event (see Scheduling Animations / Functions)
-    dm_unschedule_all()    -- unschedule all animations or events
-    dm_vibrate(d, r)       -- vibrate for duration d (milliseconds) and repeat r times 
-
 
 ==== Tweening Functions ====
 
