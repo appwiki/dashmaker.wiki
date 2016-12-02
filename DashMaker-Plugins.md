@@ -41,3 +41,8 @@ Here is the code for the DashMaker OBD Scanner - only 34 lines!!
             end
         end
     end
+
+The first section sets up a vertical scrolling list of pids.
+The height of the scrolling region is stored in var_scrollheight - note this variable must begin with var_ so that the scrollable layer in the plugin can respond to changes in this value.
+
+The on_obd_response code finds the relevant pids in the list by matching the cmd to the pid.pid - note that more than one pid could use the same command, e.g. cmd: '0124' relates to 2 sensors: 'O2 Sensor1 Equivalence Ratio' and 'O2 Sensor1 Voltage'
