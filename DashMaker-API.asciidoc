@@ -18,12 +18,10 @@ You can call any of these methods from your Lua script :
 ==== DashMaker Events ====
 
 You can respond to any of these events in your Lua script :
+
     on_second          -- perform an action every second
     on_millisecond     -- perform an action every millisecond
     on_obd_response    -- receive OBD car data
-
-
-
 
   * **Custom Variables** - e.g. below for number, string or color examples :
 
