@@ -133,4 +133,4 @@ You can even execute Lua scripts by tapping any photo layer! Just click a layer,
 
 You are recommended to keep Tap Action scripts shorter e.g. by running functions in the main script file, as Tap Action scripts are stored in the XML file and not the separate script file.
 
-https://github.com/appwiki/dashmaker/wiki/DashMaker-API[DashMaker API]
+Lua is further extended by using the https://github.com/appwiki/dashmaker/wiki/DashMaker-API[DashMaker API]
