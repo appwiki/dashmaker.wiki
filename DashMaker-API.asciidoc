@@ -2,19 +2,25 @@
 
 DashMaker extends the LUA language to give you even more power to create dashboards / gauges / plugins!!
 
-    dm_tag   -- evaluate a tag at runtime
-    dm_action
-    dm_add_layer
-    dm_update_layer
-    dm_remove_layer
-    dm_vibrate
-    on_second
-    on_millisecond
-    on_obd_response
-    dm_schedule     -- schedule an animation or event (see Scheduling Animations / Functions)
-    dm_unschedule_all    -- unschedule all animations or events
-    dm_vibrate       -- vibrate for duration d (milliseconds) and repeat r times 
+==== DashMaker Methods ====
 
+You can call any of these methods from your Lua script :
+
+    dm_tag             -- evaluate a tag at runtime
+    dm_action          -- run a DashMaker tap action
+    dm_add_layer       -- add a runtime layer
+    dm_update_layer    -- update a runtime layer
+    dm_remove_layer    -- remove a runtime layer
+    dm_vibrate         -- vibrate device
+    dm_schedule        -- schedule an animation or event
+    dm_unschedule_all  -- unschedule all animations or events
+
+==== DashMaker Events ====
+
+You can respond to any of these events in your Lua script :
+    on_second          -- perform an action every second
+    on_millisecond     -- perform an action every millisecond
+    on_obd_response    -- receive OBD car data
 
 
 
