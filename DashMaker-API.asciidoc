@@ -52,7 +52,7 @@ Run a DashMaker action
 Add a runtime layer
     
     e.g.  dm_add_layer{type='text', x=40, y=40, text='hello world!',
-        text_size=40, color='ffffff'}    
+            text_size=40, color='ffffff'}    
     -- add some white text, you can set as many properties as you like above
     -- returns layer name, e.g. 'Layer2' for examples below
 
@@ -80,9 +80,38 @@ Vibrate device
 [[dm_schedule]]
 ==== dm_schedule ====
 
-Schedule an animation or event
-    
-    e.g. dm_tag('{pid_revs'}     -- get the revs
+Schedule an animation or event.
+
+You can schedule animations or functions from DashMaker events, e.g. photo loaded. An example animation is below :
+    dm_schedule { action='tween', tween='rotate_sec', from=0, to=90, duration=1, easing=outQuad }
+This will start an animation on the tweens.rotate_sec property from 0 to 90. The animation will take 1s and will have an easing function of outQuad.
+
+Any properties that you animate should be used by a photo layer using the tweens table, e.g. create a second hand in DashMaker and set the rotation formula to tweens.rotate_sec
+
+If you are animating scale, you are strongly recommended to **use the Anim Scale X and Anim Scale Y properties** instead of text size or radius. This will ensure much smoother animations.
+
+The full options for DashMaker scheduling is shown below :
+
+    tween         -- name of tween variable, e.g. 'rotate_sec' would be accessed by a photo layer with tweens.rotate_sec
+    from          -- starting property value (numeric)
+    to            -- ending property value (numeric)
+    duration      -- duration (s)
+    easing        -- name of easing function - full list below (don't use quotes)
+    start_offset  -- start offset time (s)
+Schedule a sleep delay of e.g. 1s, which is useful for chaining animations :
+    dm_schedule  { action='sleep', sleep=1 }
+Schedule a Lua function to run (don't use quotes on your function name) :
+    dm_schedule   { action='run_function', run_function=myfunc }
+Chain animations together like this :
+    dm_schedule
+    {
+        { action='tween', tween='rotate_sec', from=0, to=90, duration=1, easing=outQuad },
+        { action='sleep', sleep=1 },
+        { action='run_function', run_function=myfunc },
+        { action='tween', tween='rotate_sec', from=90, to=0, duration=1, easing=outQuad },
+    }
+
+Learn more about <<tweening>> below.
 
 [[dm_unschedule_all]]
 ==== dm_unschedule_all ====
@@ -169,38 +198,9 @@ So that DashMaker updates the layers that use these custom variables each millis
 
 If you only need second updates instead of millisecond updates, please use on_second(..) and prefix variables with **var_s_**
 
-==== Scheduling Animations / Functions ====
 
-You can schedule animations or functions from DashMaker events, e.g. photo loaded. An example animation is below :
-    dm_schedule { action='tween', tween='rotate_sec', from=0, to=90, duration=1, easing=outQuad }
-This will start an animation on the tweens.rotate_sec property from 0 to 90. The animation will take 1s and will have an easing function of outQuad.
-
-Any properties that you animate should be used by a photo layer using the tweens table, e.g. create a second hand in DashMaker and set the rotation formula to tweens.rotate_sec
-
-If you are animating scale, you are strongly recommended to **use the Anim Scale X and Anim Scale Y properties** instead of text size or radius. This will ensure much smoother animations.
-
-The full options for DashMaker scheduling is shown below :
-
-    tween         -- name of tween variable, e.g. 'rotate_sec' would be accessed by a photo layer with tweens.rotate_sec
-    from          -- starting property value (numeric)
-    to            -- ending property value (numeric)
-    duration      -- duration (s)
-    easing        -- name of easing function - full list below (don't use quotes)
-    start_offset  -- start offset time (s)
-Schedule a sleep delay of e.g. 1s, which is useful for chaining animations :
-    dm_schedule  { action='sleep', sleep=1 }
-Schedule a Lua function to run (don't use quotes on your function name) :
-    dm_schedule   { action='run_function', run_function=myfunc }
-Chain animations together like this :
-    dm_schedule
-    {
-        { action='tween', tween='rotate_sec', from=0, to=90, duration=1, easing=outQuad },
-        { action='sleep', sleep=1 },
-        { action='run_function', run_function=myfunc },
-        { action='tween', tween='rotate_sec', from=90, to=0, duration=1, easing=outQuad },
-    }
-
-==== Tweening Functions ====
+[[tweening]]
+==== Tweening Functions for Scheduling ====
 
 Bring your animations to life using one of 45 tweening functions or even write your own function if needed. Remember not to use quotes in the {... easing=outQuad }
 {{:tween.png|}}
