@@ -49,7 +49,63 @@ Run a DashMaker action
 [[dm_add_layer]]
 ==== dm_add_layer ====
 
-add a runtime layer
+Add a runtime layer
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[dm_update_layer]]
+==== dm_update_layer ====
+
+Update a runtime layer
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[dm_remove_layer]]
+==== dm_remove_layer ====
+
+Remove a runtime layer
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[dm_vibrate]]
+==== dm_vibrate ====
+
+Vibrate device
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[dm_schedule]]
+==== dm_schedule ====
+
+Schedule an animation or event
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[dm_unschedule_all]]
+==== dm_unschedule_all ====
+
+Unschedule all animations or events
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[on_second]]
+==== on_second ====
+
+Perform an action every second
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[on_millisecond]]
+==== on_millisecond ====
+
+Perform an action every millisecond
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
+
+[[on_obd_response]]
+==== on_obd_response ====
+
+Receive OBD car data
     
     e.g. dm_tag('{pid_revs'}     --  get the revs
 
