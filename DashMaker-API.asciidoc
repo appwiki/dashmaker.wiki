@@ -203,7 +203,6 @@ If you only need second updates instead of millisecond updates, please use on_se
 ==== Tweening Functions for Scheduling ====
 
 Bring your animations to life using one of 45 tweening functions or even write your own function if needed. Remember not to use quotes in the {... easing=outQuad }
-{{:tween.png|}}
 
 The full list is as follows :
   linear
