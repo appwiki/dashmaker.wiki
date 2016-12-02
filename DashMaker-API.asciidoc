@@ -1,6 +1,6 @@
 ===== Run Lua Function Every Second or Millisecond =====
 
-If you have some custom variables that update every millisecond, you can create an //on_millisecond(..)// function in your script file. This function will be called every millisecond. In the example below this will move points around a circle (co-ordinates stored in var_ms_posx and var_ms_posy) :
+If you have some custom variables that update every millisecond, you can create an on_millisecond(..) function in your script file. This function will be called every millisecond. In the example below this will move points around a circle (co-ordinates stored in var_ms_posx and var_ms_posy) :
 
     angle = 0.0
     radius = 175.0
@@ -14,7 +14,7 @@ If you have some custom variables that update every millisecond, you can create 
 
 So that DashMaker updates the layers that use these custom variables each millisecond, you need to **prefix all variables that need to update DashMaker layers with var_ms_**
 
-If you only need second updates instead of millisecond updates, please use //on_second(..)// and prefix variables with **var_s_**
+If you only need second updates instead of millisecond updates, please use on_second(..) and prefix variables with **var_s_**
 
 ===== Scheduling Animations / Functions =====
 
