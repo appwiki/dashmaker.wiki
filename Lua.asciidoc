@@ -1,4 +1,4 @@
-====== Lua Scripting Introduction ======
+===== Lua Scripting Introduction =====
 
 Dashboards can be very complex, with intricate parts all with their own simple functions, and they need to interact with other parts to fulfill more complex functions.  They're not all just pretty pictures with gauges.  
 
