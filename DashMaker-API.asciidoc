@@ -125,17 +125,17 @@ Unschedule all animations or events
 
 Perform an action every second
     
-If you have some custom variables that update every second, you can create an on_second() function in your script file. This function will be called every millisecond. In the example below this will move points around a circle (co-ordinates stored in var_ms_posx and var_ms_posy) :
+If you have some custom variables that update every second, you can create an on_second() function in your script file. This function will be called every millisecond. In the example below this will move points around a circle (co-ordinates stored in var_s_posx and var_s_posy) :
 
     angle = 0.0
     radius = 175.0
-    var_ms_posx = 0.0
-    var_ms_posy = 0.0
+    var_s_posx = 0.0
+    var_s_posy = 0.0
 
     function on_second(dt)
         angle = angle + 20.0 * dt
-        var_ms_posx = radius * math.sin(math.rad(angle))
-        var_ms_posy = radius * math.cos(math.rad(angle))
+        var_s_posx = radius * math.sin(math.rad(angle))
+        var_s_posy = radius * math.cos(math.rad(angle))
     end
 
 So that DashMaker updates the layers that use these custom variables each millisecond, you need to **prefix all variables that need to update DashMaker layers every second with var_s_** e.g. var_s_posx
@@ -153,7 +153,8 @@ This works as above but you need to **prefix all variables that need to update D
 
 Receive OBD car data
     
-    e.g. dm_tag('{pid_revs'}     -- get the revs
+    e.g. on_obd_response(cmd, response}
+    -- e.g. result for Engine RPM: cmd='010c', response='410C0C76'
 
 ==== Custom Variables ====
 
