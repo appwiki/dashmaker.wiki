@@ -30,6 +30,11 @@ You can respond to any of these events in your Lua script :
 
 Get the value for a tag at runtime, e.g. dm_tag('{pid_revs'} would get the revs
 
+[[dm_action]]
+==== dm_action ====
+
+Run a DashMaker action at runtime, e.g. dm_action('m_update_weather') would update weather
+
 ==== Custom Variables ====
 
 e.g. below for number, string or color examples :
