@@ -23,7 +23,9 @@ You can respond to any of these events in your Lua script :
     on_millisecond     -- perform an action every millisecond
     on_obd_response    -- receive OBD car data
 
-  * **Custom Variables** - e.g. below for number, string or color examples :
+==== Custom Variables ====
+
+e.g. below for number, string or color examples :
 
   var_mynumber = 123
   var_mystring = 'hello world'
@@ -31,7 +33,9 @@ You can respond to any of these events in your Lua script :
   
 Whilst there is no strict naming convention for variables, please **prefix all variables that you wish to expose to DashMaker layers with var_** so that DashMaker knows to interpret these using Lua, e.g. var_mynumber
 
-  * **Custom Functions** - e.g. below for a calculator dashboard :
+==== Custom Functions ====
+
+e.g. below for a calculator dashboard :
 
     function click_button (digit)
         if digit == '=' then
