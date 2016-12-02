@@ -4,9 +4,9 @@ DashMaker extends the LUA language to give you even more power to create dashboa
 
 ==== DashMaker Methods ====
 
-You can call <<dm_tag>> any of these methods from your Lua script :
+You can call any of these methods from your Lua script :
 
-    <<dm_tag>>             -- evaluate a tag at runtime
+<<dm_tag>>             -- evaluate a tag at runtime
     dm_action          -- run a DashMaker tap action
     dm_add_layer       -- add a runtime layer
     dm_update_layer    -- update a runtime layer
