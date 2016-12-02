@@ -10,34 +10,48 @@ You can call any of these methods from your Lua script :
 
 <<dm_action>>          -- run a DashMaker tap action
 
-    dm_add_layer       -- add a runtime layer
-    dm_update_layer    -- update a runtime layer
-    dm_remove_layer    -- remove a runtime layer
-    dm_vibrate         -- vibrate device
-    dm_schedule        -- schedule an animation or event
-    dm_unschedule_all  -- unschedule all animations or events
+<<dm_add_layer>>       -- add a runtime layer
+
+<<dm_update_layer>>    -- update a runtime layer
+
+<<dm_remove_layer>>    -- remove a runtime layer
+
+<<dm_vibrate>>         -- vibrate device
+
+<<dm_schedule>>        -- schedule an animation or event
+
+<<dm_unschedule_all>>  -- unschedule all animations or events
 
 ==== DashMaker Events ====
 
 You can respond to any of these events in your Lua script :
 
-    on_second          -- perform an action every second
-    on_millisecond     -- perform an action every millisecond
-    on_obd_response    -- receive OBD car data
+<<on_second>>          -- perform an action every second
+
+<<on_millisecond>>     -- perform an action every millisecond
+
+<<on_obd_response>>    -- receive OBD car data
 
 [[dm_tag]]
 ==== dm_tag ====
 
-Get the value for a tag at runtime
+Evaluate a tag at runtime
     
     e.g. dm_tag('{pid_revs'}     --  get the revs
 
 [[dm_action]]
 ==== dm_action ====
 
-Run a DashMaker action at runtime
+Run a DashMaker action
 
     e.g. dm_action('m_update_weather')    -- update weather
+
+[[dm_add_layer]]
+==== dm_add_layer ====
+
+add a runtime layer
+    
+    e.g. dm_tag('{pid_revs'}     --  get the revs
 
 ==== Custom Variables ====
 
