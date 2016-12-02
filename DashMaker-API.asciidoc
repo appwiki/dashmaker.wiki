@@ -1,5 +1,6 @@
 The script files can include any of the following :
-  **Custom variables** - e.g. below for number, string or color examples :
+
+  * **Custom Variables** - e.g. below for number, string or color examples :
 
   var_mynumber = 123
   var_mystring = 'hello world'
