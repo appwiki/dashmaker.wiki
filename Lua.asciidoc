@@ -98,39 +98,4 @@ Or edit direct in DashMaker: click on dashboard properties (icon opposite Undo),
 
 Your script file is executed each time your dashboard is initialized. You can also restart your script by hitting the back button when you are in edit mode.
 
-The script files can include any of the following :
-  * **Custom variables** - e.g. below for number, string or color examples :
-
-  var_mynumber = 123
-  var_mystring = 'hello world'
-  var_mycolor = 'ff00ff'
-  
-Whilst there is no strict naming convention for variables, please **prefix all variables that you wish to expose to DashMaker layers with var_** so that DashMaker knows to interpret these using Lua, e.g. var_mynumber
-
-  * **Custom Functions** - e.g. below for a calculator dashboard :
-
-    function click_button (digit)
-        if digit == '=' then
-            formula_temp = calc_formula
-            formula_temp = string.gsub(formula_temp, 'x', '*')
-            formula_temp = string.gsub(formula_temp, '÷', '/')
-            calc_formula = load('return '..formula_temp)()
-        elseif digit == 'C' then
-            calc_formula = ''
-        else
-            calc_formula=calc_formula..digit
-        end
-        var_calc_display = string.len(calc_formula) >= 1 and calc_formula or '0'
-    end
-
-  * **Code to run at startup** - e.g. below for a calculator dashboard :
-
-    click_button (0)
-    
-===== Run Lua from Tap Actions =====
-
-You can even execute Lua scripts by tapping any photo layer! Just click a layer, hit Tap Action -> Run Script and enter the script required.
-
-You are recommended to keep Tap Action scripts shorter e.g. by running functions in the main script file, as Tap Action scripts are stored in the XML file and not the separate script file.
-
 Lua is further extended by using the https://github.com/appwiki/dashmaker/wiki/DashMaker-API[DashMaker API]
