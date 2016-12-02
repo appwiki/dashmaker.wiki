@@ -10,7 +10,7 @@ Here's a list of the most common questions asked regarding DashMaker:
 * [Create a Dashboard](Create-a-Dashboard)
 * [Tags](tags)
 * [Lua](Lua)
-* [Lua DashMaker Extensions](Lua-DashMaker-Extensions)
+* [DashMaker API](DashMaker-API)
 * [Building Plugins](DashMaker-Plugins)
 * [Building APKs for Google Play](Building-APKs-for-Google-Play)
 * [DashMaker on Google Play](https://play.google.com/store/apps/details?id=slide.carFrenzy)
