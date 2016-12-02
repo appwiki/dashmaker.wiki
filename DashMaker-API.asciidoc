@@ -2,9 +2,18 @@
 
 DashMaker extends the LUA language to give you even more power to create dashboards / gauges / plugins!!
 
-    dm_schedule('...')     -- schedule an animation or event (see Scheduling Animations / Functions)
-    dm_unschedule_all()    -- unschedule all animations or events
-    dm_vibrate(d, r)       -- vibrate for duration d (milliseconds) and repeat r times 
+    dm_tag   -- evaluate a tag at runtime
+    dm_action
+    dm_add_layer
+    dm_update_layer
+    dm_remove_layer
+    dm_vibrate
+    on_second
+    on_millisecond
+    on_obd_response
+    dm_schedule     -- schedule an animation or event (see Scheduling Animations / Functions)
+    dm_unschedule_all    -- unschedule all animations or events
+    dm_vibrate       -- vibrate for duration d (milliseconds) and repeat r times 
 
 
 
