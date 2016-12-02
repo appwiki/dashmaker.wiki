@@ -37,7 +37,7 @@ You can respond to any of these events in your Lua script :
 
 Evaluate a tag at runtime
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_tag('{pid_revs'}     -- get the revs
 
 [[dm_action]]
 ==== dm_action ====
@@ -51,63 +51,63 @@ Run a DashMaker action
 
 Add a runtime layer
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g.  dm_add_layer{type='text', x=40, y=40, text='hello world!', text_size=40, color='ffffff'}     -- add some white text (returns layer name, e.g. 'Layer2' for examples below)
 
 [[dm_update_layer]]
 ==== dm_update_layer ====
 
 Update a runtime layer
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_update_layer{name='Layer2', color='ffff00'}     -- make the above text yellow
 
 [[dm_remove_layer]]
 ==== dm_remove_layer ====
 
 Remove a runtime layer
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_delete_layer{name='Layer2'}     -- delete the above layer
 
 [[dm_vibrate]]
 ==== dm_vibrate ====
 
 Vibrate device
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_vibrate(d, r)       -- vibrate for duration d (milliseconds) and repeat r times 
 
 [[dm_schedule]]
 ==== dm_schedule ====
 
 Schedule an animation or event
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_tag('{pid_revs'}     -- get the revs
 
 [[dm_unschedule_all]]
 ==== dm_unschedule_all ====
 
 Unschedule all animations or events
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_tag('{pid_revs'}     -- get the revs
 
 [[on_second]]
 ==== on_second ====
 
 Perform an action every second
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_tag('{pid_revs'}     -- get the revs
 
 [[on_millisecond]]
 ==== on_millisecond ====
 
 Perform an action every millisecond
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_tag('{pid_revs'}     -- get the revs
 
 [[on_obd_response]]
 ==== on_obd_response ====
 
 Receive OBD car data
     
-    e.g. dm_tag('{pid_revs'}     --  get the revs
+    e.g. dm_tag('{pid_revs'}     -- get the revs
 
 ==== Custom Variables ====
 
