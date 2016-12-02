@@ -1,5 +1,3 @@
-## Main Page
-
 **What is DashMaker?**
 
 DashMaker is an OBD2 dashboard and diagnostic tool for any Android or iOS device.
