@@ -1,4 +1,4 @@
-===== Lua Scripting Introduction =====
+==== Lua Scripting Introduction ====
 
 Dashboards can be very complex, with intricate parts all with their own simple functions, and they need to interact with other parts to fulfill more complex functions.  They're not all just pretty pictures with gauges.  
 
@@ -16,7 +16,7 @@ Lua makes all of this possible, and this section's goal is to answer questions y
 
 (Note:  We're just starting to add Lua code examples and explanations, so it may look sparse now, but keep checking back!  Some exciting stuff is on its way!)
 
-===== Conditional Statements =====
+==== Conditional Statements ====
 
 Conditionals (IF-THEN-ELSE) work differently from many other programming languages. You build a logical expression which is evaluated, and the result is then set as your property.
 
@@ -38,7 +38,7 @@ Here's another example of why it's a good idea to add parentheses:
 
    ({dh} > 23 or {dh} < 1) and 'Midnight' or ({dh} > 11 and {dh} < 13) and 'Noon' or ({dh} < 12) and 'Morning' or 'Afternoon'
 
-===== Math =====
+==== Math ====
 
 The http://www.lua.org/manual/5.3/manual.html#6.7[math library] helps you calculate.
 
@@ -49,7 +49,7 @@ For example, to rotate something depending on the current time on a radius of 10
   x: math.sin(math.rad({drh})) * 100
   y: math.cos(math.rad({drh})) * -100
   
-===== Strings =====
+==== Strings ====
 
 Texts can be manipulated through the http://www.lua.org/manual/5.3/manual.html#6.4[string library].
 
@@ -87,7 +87,7 @@ In that example, the concatenation will occur regardless of the conditional outc
    ({wt}<={wth} and {wt} or {wt} .. ", exceeding today's forcast high!")  
    
    
-===== Lua Script Files =====
+==== Lua Script Files ====
 The script file is saved in your /DashMaker/dashboards/xxx folder where xxx would relate to your dashboard: myD1, myD2, myD3, etc
 
 Or for a gauge, look in /DashMaker/gauges/xxx folder
