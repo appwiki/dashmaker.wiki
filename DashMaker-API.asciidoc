@@ -8,6 +8,13 @@ If you need any more API requests you can't see below, please request them by ma
 
 You can call any of these methods from your Lua script :
 
+
+
+    lua_setglobal(state, "obd_init");
+    lua_setglobal(state, "obd_queue_clear");
+    lua_setglobal(state, "obd_queue");
+    lua_setglobal(state, "obd_queue_repeat");
+
 <<dm_tag>>             -- evaluate a tag at runtime
 
 <<dm_action>>          -- run a DashMaker tap action
@@ -17,6 +24,12 @@ You can call any of these methods from your Lua script :
 <<dm_update_layer>>    -- update a runtime layer
 
 <<dm_remove_layer>>    -- remove a runtime layer
+
+<<dm_get_layer_prop>>  -- get property from a layer
+
+<<dm_scroll>>          -- scroll a scrollable layer
+
+<<dm_dropdown>>        -- present user with dropdown
 
 <<dm_vibrate>>         -- vibrate device
 
@@ -32,7 +45,11 @@ You can respond to any of these events in your Lua script :
 
 <<on_millisecond>>     -- perform an action every millisecond
 
-<<on_obd_response>>    -- receive OBD car data
+<<on_obd_send>>        -- on send OBD command
+
+<<on_obd_response>>    -- on receive OBD car data
+
+<<on_dropdown_select>> -- on select dropdown item
 
 ==== Get All PIDs ====
 
@@ -75,6 +92,30 @@ Update a runtime layer (runtime only)
 Remove a runtime layer (runtime only)
     
     e.g. dm_delete_layer{name='Layer2'}     -- delete the above layer
+
+[[dm_get_layer_prop]]
+==== dm_get_layer_prop ====
+
+Get property from a layer
+    
+    dm_get_layer_prop(layer_name, prop_name)
+    e.g. dm_get_layer_prop('input1', 'text')     -- get text property of layer 'input1'
+
+[[dm_scroll]]
+==== dm_scroll ====
+
+Scroll a scrollable layer
+    
+    dm_scroll(layer_name, scroll_x, scroll_y)
+    e.g. dm_scroll('scroll1', 0, 100)     -- scroll layer 'scroll1' to 0,100
+
+[[dm_dropdown]]
+==== dm_dropdown ====
+
+Present user with dropdown
+    
+    dm_dropdown(request_code, title, options)
+    e.g. dm_dropdown(1, 'choose option', 'Option 1|Option 2')     -- present user with a choice
 
 [[dm_vibrate]]
 ==== dm_vibrate ====
@@ -124,7 +165,7 @@ Learn more about <<tweening>> below.
 
 Unschedule all animations or events
     
-    e.g. dm_unschedule_all()     -- unschedule all events
+    dm_unschedule_all()     -- unschedule all events
 
 [[on_second]]
 ==== on_second ====
@@ -154,13 +195,29 @@ Perform an action every millisecond
     
 This works as above but you need to **prefix all variables that need to update DashMaker layers every millisecond with var_ms_** e.g. var_ms_posx
 
+[[on_obd_send]]
+==== on_obd_send ====
+
+On send OBD command
+    
+    on_obd_send(cmd)
+    -- e.g. request for Engine RPM: cmd='010c'
+
 [[on_obd_response]]
 ==== on_obd_response ====
 
-Receive OBD car data
+On receive OBD car data
     
-    e.g. on_obd_response(cmd, response}
+    on_obd_response(cmd, response)
     -- e.g. result for Engine RPM: cmd='010c', response='410C0C76'
+
+[[on_dropdown_select]]
+==== on_dropdown_select ====
+
+On select dropdown item
+    
+    on_dropdown_select(request_code, item_no)
+    -- e.g. request_code=1, item_no=1 (first item in list)
 
 [[pids]]
 ==== pids ====
@@ -172,19 +229,19 @@ Get all PIDs
         print(pid.name.., ,..pid.short)
     end
 
-    pid.tag -  e.g. {pid_revs} -> 850
-    pid.tag_full -  e.g. {pid_revs_full} -> 850rpm
-    pid.tag_pct -  e.g. {pid_revs_pct} -> 10% (of max)
-    pid.tag_nosub -  e.g. {pid_revs} -> don't substitute for a value
-    pid.name -  e.g. Engine RPM
-    pid.short -  e.g. Revs
-    pid.min -  e.g. 0
-    pid.max -  e.g. 8000
-    pid.units -  e.g. rpm
-    pid.scale_factor -  e.g. 1000
-    pid.pid -  e.g. 010c
-    pid.formula -  e.g. (256 * A + B) / 4
-    pid.header - e.g. tcm
+    pid.tag             e.g. {pid_revs} -> 850
+    pid.tag_full        e.g. {pid_revs_full} -> 850rpm
+    pid.tag_pct         e.g. {pid_revs_pct} -> 10% (of max)
+    pid.tag_nosub       e.g. {pid_revs} -> don't substitute for a value
+    pid.name            e.g. Engine RPM
+    pid.short           e.g. Revs
+    pid.min             e.g. 0
+    pid.max             e.g. 8000
+    pid.units           e.g. rpm
+    pid.scale_factor    e.g. 1000
+    pid.pid             e.g. 010c
+    pid.formula         e.g. (256 * A + B) / 4
+    pid.header          e.g. tcm
 
 ==== Custom Variables ====
 
