@@ -2,6 +2,8 @@
 
 DashMaker extends the LUA language to give you even more power to create dashboards / gauges / plugins!!
 
+If you need any more API requests you can't see below, please request them by mailing admin.androidslide@gmail.com
+
 ==== DashMaker Methods ====
 
 You can call any of these methods from your Lua script :
@@ -32,6 +34,10 @@ You can respond to any of these events in your Lua script :
 
 <<on_obd_response>>    -- receive OBD car data
 
+==== Get All PIDs ====
+
+<<pids>>               -- get all PIDs
+
 [[dm_tag]]
 ==== dm_tag ====
 
@@ -49,7 +55,7 @@ Run a DashMaker action
 [[dm_add_layer]]
 ==== dm_add_layer ====
 
-Add a runtime layer
+Add a runtime layer (runtime only)
     
     e.g.  dm_add_layer{type='text', x=40, y=40, text='hello world!',
             text_size=40, color='ffffff'}    
@@ -59,14 +65,14 @@ Add a runtime layer
 [[dm_update_layer]]
 ==== dm_update_layer ====
 
-Update a runtime layer
+Update a runtime layer (runtime only)
     
     e.g. dm_update_layer{name='Layer2', color='ffff00'}     -- make the above text yellow
 
 [[dm_remove_layer]]
 ==== dm_remove_layer ====
 
-Remove a runtime layer
+Remove a runtime layer (runtime only)
     
     e.g. dm_delete_layer{name='Layer2'}     -- delete the above layer
 
@@ -155,6 +161,30 @@ Receive OBD car data
     
     e.g. on_obd_response(cmd, response}
     -- e.g. result for Engine RPM: cmd='010c', response='410C0C76'
+
+[[pids]]
+==== pids ====
+
+Get all PIDs
+    
+    e.g. on_obd_response(cmd, response}
+    for pidNo, pid in pairs(pids) do
+        print(pid.name.., ,..pid.short)
+    end
+
+    pid.tag -  e.g. {pid_revs} -> 850
+    pid.tag_full -  e.g. {pid_revs_full} -> 850rpm
+    pid.tag_pct -  e.g. {pid_revs_pct} -> 10% (of max)
+    pid.tag_nosub -  e.g. {pid_revs} -> don't substitute for a value
+    pid.name -  e.g. Engine RPM
+    pid.short -  e.g. Revs
+    pid.min -  e.g. 0
+    pid.max -  e.g. 8000
+    pid.units -  e.g. rpm
+    pid.scale_factor -  e.g. 1000
+    pid.pid -  e.g. 010c
+    pid.formula -  e.g. (256 * A + B) / 4
+    pid.header - e.g. tcm
 
 ==== Custom Variables ====
 
