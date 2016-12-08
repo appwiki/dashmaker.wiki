@@ -8,13 +8,6 @@ If you need any more API requests you can't see below, please request them by ma
 
 You can call any of these methods from your Lua script :
 
-
-
-    lua_setglobal(state, "obd_init");
-    lua_setglobal(state, "obd_queue_clear");
-    lua_setglobal(state, "obd_queue");
-    lua_setglobal(state, "obd_queue_repeat");
-
 <<dm_tag>>             -- evaluate a tag at runtime
 
 <<dm_action>>          -- run a DashMaker tap action
@@ -36,6 +29,14 @@ You can call any of these methods from your Lua script :
 <<dm_schedule>>        -- schedule an animation or event
 
 <<dm_unschedule_all>>  -- unschedule all animations or events
+
+<<obd_init>>           -- initialize OBD connection
+
+<<obd_queue_clear>>    -- clear queued OBD command list
+
+<<obd_queue>>          -- queue new commands to send to OBD
+
+<<obd_queue_repeat>>   -- queue and repeat new OBD commands
 
 ==== DashMaker Events ====
 
@@ -167,6 +168,37 @@ Unschedule all animations or events
     
     dm_unschedule_all()     -- unschedule all events
 
+[[obd_init]]
+==== obd_init ====
+
+Initialize OBD connection
+    
+    obd_init(run_startup_script)
+    e.g. obd_init(false) will send 'ATD`ATZ'
+    e.g. obd_init(true) will send 'ATD`ATZ' + startup script e.g. 'ATE0`ATL0`ATS0`ATH0`ATSP0'
+
+[[obd_queue_clear]]
+==== obd_queue_clear ====
+
+Clear queued OBD command list
+    
+    obd_queue_clear()     -- removes any commands queued for OBD
+
+[[obd_queue]]
+==== obd_queue ====
+
+Queue new commands to send to OBD. Commands are sent in sequence. Manual OBD mode in dashboard / plugin settings is recommended.
+    
+    e.g. obd_queue('ATD')     -- queue 'ATD' command to send to OBD
+    e.g. obd_queue('ATE0`ATL0`ATS0')     -- queue 3 commands to send sequentially
+
+[[obd_queue_repeat]]
+==== obd_queue_repeat ====
+
+Queue and repeat new OBD commands. Commands are sent in sequence. Manual OBD mode in dashboard / plugin settings is recommended.
+    
+    obd_queue_repeat('010c`010d')     -- repeatedly request 010c (revs) and 010d (speed)
+
 [[on_second]]
 ==== on_second ====
 
@@ -220,7 +252,7 @@ On select dropdown item
     -- e.g. request_code=1, item_no=1 (first item in list)
 
 [[pids]]
-==== pids ====
+==== PIDs ====
 
 Get all PIDs
     
