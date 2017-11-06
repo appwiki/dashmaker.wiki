@@ -1,4 +1,4 @@
-**What is DashMaker?**
+**What is OBD Car Wizard?**
 
 OBD Car Wizard is an OBD2 dashboard and diagnostic tool for any Android or iOS device.
 It will allow you to access the many vehicle's sensors and create realtime dashboards or plugins.
