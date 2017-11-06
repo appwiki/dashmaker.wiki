@@ -248,5 +248,5 @@ Weather forecasts are available up to day 5. Fahrenheit units can be set in Sett
 | Tag      | Description                       | Example   |
 | {t...}  | Tasker Plugin Variable  | Example Value  |
 
-Tasker variables must be set up from Tasker "DM Send Variables" Plugin. Specify the Tasker variable name, e.g. %BATT. This will convert to a DashMaker variable of {tbatt}
+Tasker variables must be set up from Tasker "DM Send Variables" Plugin. Specify the Tasker variable name, e.g. %BATT. This will convert to a OBD Car Wizard variable of {tbatt}
 
