@@ -1,4 +1,4 @@
-After you have played around with lots of other dashboards and gauges in DashMaker, you probably want to get started and make your own, right?!
+After you have played around with lots of other dashboards and gauges in OBD Car Wizard, you probably want to get started and make your own, right?!
 
 Well making a dashboard is super easy, just follow along with these steps and you should have it done in no time.
 
@@ -8,7 +8,7 @@ Gauges are the building blocks for dashboards and can be used to display any met
 
 <img src='https://s3.amazonaws.com/carfrenzy/wiki/gauge_background.png' width='200'>
 
-2) Launch DashMaker and hit the Gauges tab, then the + button at the bottom to Create New Gauge.
+2) Launch OBD Car Wizard and hit the Gauges tab, then the + button at the bottom to Create New Gauge.
 
 3) Click the Edit icon to start editing the gauge
 
