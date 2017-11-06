@@ -1,16 +1,16 @@
-==== DashMaker API ====
+==== OBD Car Wizard API ====
 
-DashMaker extends the LUA language to give you even more power to create dashboards / gauges / plugins!!
+OBD Car Wizard extends the LUA language to give you even more power to create dashboards / gauges / plugins!!
 
 If you need any more API requests you can't see below, please request them by mailing admin.androidslide@gmail.com
 
-==== DashMaker Methods ====
+==== OBD Car Wizard Methods ====
 
 You can call any of these methods from your Lua script :
 
 <<dm_tag>>             -- evaluate a tag at runtime
 
-<<dm_action>>          -- run a DashMaker tap action
+<<dm_action>>          -- run a OBD Car Wizard tap action
 
 <<dm_add_layer>>       -- add a runtime layer
 
@@ -38,7 +38,7 @@ You can call any of these methods from your Lua script :
 
 <<obd_queue_repeat>>   -- queue and repeat new OBD commands
 
-==== DashMaker Events ====
+==== OBD Car Wizard Events ====
 
 You can respond to any of these events in your Lua script :
 
@@ -66,7 +66,7 @@ Evaluate a tag at runtime
 [[dm_action]]
 ==== dm_action ====
 
-Run a DashMaker action
+Run a OBD Car Wizard action
 
     e.g. dm_action('m_update_weather')    -- update weather
 
@@ -130,15 +130,15 @@ Vibrate device
 
 Schedule an animation or event.
 
-You can schedule animations or functions from DashMaker events, e.g. photo loaded. An example animation is below :
+You can schedule animations or functions from OBD Car Wizard events, e.g. photo loaded. An example animation is below :
     dm_schedule { action='tween', tween='rotate_sec', from=0, to=90, duration=1, easing=outQuad }
 This will start an animation on the tweens.rotate_sec property from 0 to 90. The animation will take 1s and will have an easing function of outQuad.
 
-Any properties that you animate should be used by a photo layer using the tweens table, e.g. create a second hand in DashMaker and set the rotation formula to tweens.rotate_sec
+Any properties that you animate should be used by a photo layer using the tweens table, e.g. create a second hand in OBD Car Wizard and set the rotation formula to tweens.rotate_sec
 
 If you are animating scale, you are strongly recommended to **use the Anim Scale X and Anim Scale Y properties** instead of text size or radius. This will ensure much smoother animations.
 
-The full options for DashMaker scheduling is shown below :
+The full options for OBD Car Wizard scheduling is shown below :
 
     tween         -- name of tween variable, e.g. 'rotate_sec' would be accessed by a photo layer with tweens.rotate_sec
     from          -- starting property value (numeric)
@@ -217,7 +217,7 @@ If you have some custom variables that update every second, you can create an on
         var_s_posy = radius * math.cos(math.rad(angle))
     end
 
-So that DashMaker updates the layers that use these custom variables each millisecond, you need to **prefix all variables that need to update DashMaker layers every second with var_s_** e.g. var_s_posx
+So that OBD Car Wizard updates the layers that use these custom variables each millisecond, you need to **prefix all variables that need to update OBD Car Wizard layers every second with var_s_** e.g. var_s_posx
 
 
 [[on_millisecond]]
@@ -225,7 +225,7 @@ So that DashMaker updates the layers that use these custom variables each millis
 
 Perform an action every millisecond
     
-This works as above but you need to **prefix all variables that need to update DashMaker layers every millisecond with var_ms_** e.g. var_ms_posx
+This works as above but you need to **prefix all variables that need to update OBD Car Wizard layers every millisecond with var_ms_** e.g. var_ms_posx
 
 [[on_obd_send]]
 ==== on_obd_send ====
@@ -283,7 +283,7 @@ e.g. below for number, string or color examples :
   var_mystring = 'hello world'
   var_mycolor = 'ff00ff'
   
-Whilst there is no strict naming convention for variables, please **prefix all variables that you wish to expose to DashMaker layers with var_** so that DashMaker knows to interpret these using Lua, e.g. var_mynumber
+Whilst there is no strict naming convention for variables, please **prefix all variables that you wish to expose to OBD Car Wizard layers with var_** so that OBD Car Wizard knows to interpret these using Lua, e.g. var_mynumber
 
 ==== Custom Functions ====
 
